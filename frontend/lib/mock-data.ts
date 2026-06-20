@@ -1,0 +1,162 @@
+import type { Desk, Device, Reservation, Room, Slot, Wiring } from "@/types/domain";
+
+export const rooms: Room[] = [
+  { id: "room-a", name: "試験室A" },
+];
+
+export const desks: Desk[] = [
+  { id: "desk-1", roomId: "room-a", name: "白い机 1" },
+];
+
+export const slots: Slot[] = [
+  { id: "upper-01", deskId: "desk-1", tier: "upper", index: 1, label: "上段-01" },
+  { id: "upper-02", deskId: "desk-1", tier: "upper", index: 2, label: "上段-02" },
+  { id: "upper-03", deskId: "desk-1", tier: "upper", index: 3, label: "上段-03" },
+  { id: "middle-01", deskId: "desk-1", tier: "middle", index: 1, label: "中段-01" },
+  { id: "middle-02", deskId: "desk-1", tier: "middle", index: 2, label: "中段-02" },
+  { id: "middle-03", deskId: "desk-1", tier: "middle", index: 3, label: "中段-03" },
+  { id: "lower-01", deskId: "desk-1", tier: "lower", index: 1, label: "下段-01" },
+  { id: "lower-02", deskId: "desk-1", tier: "lower", index: 2, label: "下段-02" },
+  { id: "lower-03", deskId: "desk-1", tier: "lower", index: 3, label: "下段-03" },
+];
+
+export const devices: Device[] = [
+  {
+    id: "plc-01",
+    slotId: "upper-01",
+    name: "PLC01",
+    model: "MI5000",
+    status: "running",
+    owner: "山田",
+    purpose: "基本動作確認",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.1",
+    installedAt: "2024-04-01",
+    maintenanceUntil: "2028-03-31",
+    memo: "",
+  },
+  {
+    id: "plc-02",
+    slotId: "upper-02",
+    name: "PLC02",
+    model: "MI5000",
+    status: "reserved",
+    owner: "田中",
+    purpose: "ソフトウェア検証",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.2",
+    installedAt: "2024-04-05",
+    maintenanceUntil: "2028-03-31",
+    memo: "",
+  },
+  {
+    id: "plc-03",
+    slotId: "middle-01",
+    name: "PLC03",
+    model: "MI5000",
+    status: "running",
+    owner: "佐藤",
+    purpose: "通信試験",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.3",
+    installedAt: "2024-04-10",
+    maintenanceUntil: "2028-03-31",
+    memo: "",
+  },
+  {
+    id: "plc-04",
+    slotId: "middle-02",
+    name: "PLC04",
+    model: "MI5000",
+    status: "maintenance",
+    owner: "にこ",
+    purpose: "PCIeドライバ評価試験",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.4",
+    installedAt: "2024-04-15",
+    maintenanceUntil: "2028-03-31",
+    memo: "PCIe Gen3 x4 カード接続中",
+  },
+  {
+    id: "plc-05",
+    slotId: "middle-03",
+    name: "PLC05",
+    model: "MI5000",
+    status: "reserved",
+    owner: "鈴木",
+    purpose: "長時間耐久試験",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.5",
+    installedAt: "2024-04-20",
+    maintenanceUntil: "2028-03-31",
+    memo: "",
+  },
+  {
+    id: "plc-06",
+    slotId: "lower-02",
+    name: "PLC06",
+    model: "MI5000",
+    status: "stopped",
+    owner: "未割当",
+    purpose: "予備機",
+    osFw: "WRLinux LTS23 / FW 2.1.3",
+    ipAddress: "192.168.10.6",
+    installedAt: "2024-04-25",
+    maintenanceUntil: "2028-03-31",
+    memo: "停止中",
+  },
+];
+
+export const reservations: Reservation[] = [
+  {
+    id: "reservation-1",
+    deviceId: "plc-04",
+    startAt: "2026-06-21T09:00:00+09:00",
+    endAt: "2026-06-21T12:00:00+09:00",
+    user: "山田",
+    purpose: "試験A",
+  },
+  {
+    id: "reservation-2",
+    deviceId: "plc-04",
+    startAt: "2026-06-21T13:00:00+09:00",
+    endAt: "2026-06-21T17:00:00+09:00",
+    user: "にこ",
+    purpose: "PCIe試験",
+  },
+];
+
+export const wirings: Wiring[] = [
+  {
+    id: "wiring-1",
+    deviceId: "plc-04",
+    portName: "LAN",
+    targetName: "SW-HUB01",
+    targetPort: "Port 08",
+    kind: "LAN",
+  },
+  {
+    id: "wiring-2",
+    deviceId: "plc-04",
+    portName: "COM1",
+    targetName: "試験機A",
+    targetPort: "Port 1",
+    kind: "COM",
+  },
+  {
+    id: "wiring-3",
+    deviceId: "plc-04",
+    portName: "PCIe",
+    targetName: "評価ボードB",
+    targetPort: "Slot 1",
+    kind: "PCIe",
+  },
+  {
+    id: "wiring-4",
+    deviceId: "plc-04",
+    portName: "LAN管理",
+    targetName: "MGMT-SW02",
+    targetPort: "Port 12",
+    kind: "ManagementLAN",
+  },
+];

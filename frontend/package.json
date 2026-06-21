@@ -6,8 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint .",
+    "test": "node --test tests/desk-layout.test.ts tests/selection.test.ts",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@react-three/drei": "latest",
@@ -25,6 +26,8 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@types/three": "latest",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.9",
     "typescript": "latest"
   }
 }

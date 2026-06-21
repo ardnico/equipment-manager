@@ -1,16 +1,36 @@
-import type { DeviceStatus } from "@/types/domain";
+import type { DeviceStatus, MonitorStatus, SlotContentKind } from "@/types/domain";
 
 export function getStatusLabel(status: DeviceStatus): string {
   switch (status) {
     case "running":
-      return "稼働中";
+      return "Running";
     case "reserved":
-      return "予約あり";
+      return "Reserved";
     case "maintenance":
-      return "メンテ中";
+      return "Maintenance";
     case "stopped":
-      return "停止中";
+      return "Stopped";
+  }
+}
+
+export function getMonitorStatusLabel(status: MonitorStatus): string {
+  switch (status) {
+    case "active":
+      return "Active";
+    case "standby":
+      return "Standby";
+    case "offline":
+      return "Offline";
+  }
+}
+
+export function getSlotContentKindLabel(kind: SlotContentKind): string {
+  switch (kind) {
     case "empty":
-      return "空き";
+      return "Empty";
+    case "equipment":
+      return "Equipment";
+    case "monitor":
+      return "Monitor";
   }
 }

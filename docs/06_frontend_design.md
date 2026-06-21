@@ -66,3 +66,32 @@ PLC風機材を箱型で表示する。
 ## WebXR
 
 MVPでは通常3Dビューを優先する。WebXRボタンは後続Phaseで追加する。
+## 2026-06-21 Update: Placement UI Before Editing
+
+This phase extends the frontend to render and select multiple desks and slot contents.
+It intentionally does not add editing forms, saving, APIs, reservation editing, or drag-and-drop.
+
+### State and Selection
+
+- Selection state is stored as `selectedSlotId`.
+- Clicking an equipment model, monitor model, empty slot marker, or its model-following label selects the owning slot.
+- `AppShell` derives panel data through `getSelectedSlotDisplayInfo(...)`.
+- Reservation and wiring panels continue to show records only when the selected slot contains equipment.
+
+### 3D View
+
+- `Desk3DView` receives `desks`, `slots`, `slotContents`, `devices`, and `monitors`.
+- Desks are laid out side by side as white three-tier desk frames.
+- Every desk renders nine clickable slot markers.
+- Equipment is rendered by `DeviceModel`.
+- Monitors are rendered by `MonitorModel` with a flatter screen-like shape.
+- Empty slots render a visible wireframe/label and are clickable.
+
+### Panels
+
+- The right detail panel is slot-first:
+  - equipment slots show equipment metadata.
+  - monitor slots show monitor metadata.
+  - empty slots show desk/slot/tier/index and future-edit readiness.
+- Desk summary aggregates used, empty, equipment, and monitor counts per desk.
+- Equipment status chips continue to count equipment only.
